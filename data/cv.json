@@ -52,15 +52,19 @@
     "Technical Leadership",
     "Consulting"
   ],
-  "ai_native": [
-    "Use AI tools to boost productivity in drafting and proofreading documentation, rewriting text and generating code; inspect and verify all AI-generated output before use.",
-    "Use GitHub Copilot for code generation, pull-request review and conversational exploration of codebases, with human review of suggested changes.",
-    "Apply advanced prompt engineering and stay current with new AI models and their capabilities.",
-    "Build reproducible benchmarks for local LLMs across model families and sizes, evaluating structured-output reliability, relevance, grounding, latency and resource use to select models for production workflows.",
-    "Use AI credits responsibly, optimizing prompts and workflows to minimize credit consumption without compromising quality or human verification.",
-    "Understand LLM and RAG pipeline concepts; have built RAG pipelines using Hugging Face, Ollama, LangChain and ChromaDB."
-  ],
   "experience": [
+    {
+      "company": "Independent AI Projects",
+      "role": "AI Engineer",
+      "dates": "2026 - Present",
+      "bullets": [
+        "Built a LangGraph-based data agent that routes requests between domain retrieval and governed SQL tools, returning cited answers, limitations, controlled refusals and execution traces.",
+        "Implemented read-only SQL safeguards using AST validation, single-statement SELECT policies, row limits and approved tool paths, with deterministic answer validation and safe fallback when model output failed.",
+        "Built an end-to-end RAG pipeline with chapter-aware chunking, local embeddings, cosine retrieval, metadata filters, structured generation and fail-closed citation verification.",
+        "Added request tracing for model and embedding versions, retrieved and cited evidence, verification outcomes, fallback state and end-to-end latency.",
+        "Built an evidence-first job-analysis system combining RAG, criterion extraction, requirement matching, audited LLM rewriting and model benchmarking for latency, token usage and estimated cost."
+      ]
+    },
     {
       "company": "The Estée Lauder Companies Inc.",
       "role": "Machine Learning Engineer",
