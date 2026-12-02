@@ -1,5 +1,6 @@
 {
   "name": "Kerecsen Szabó",
+  "title": "AI Engineer",
   "email": "kerecsen.szabo@gmail.com",
   "phone": "+36 30 345 3195",
   "location": "Budapest, Hungary",
@@ -7,6 +8,87 @@
     "linkedin.com/in/kerecsenszabo",
     "github.com/kerecsenszabo"
   ],
+  "website": {
+    "description": "Kerecsen Szabó is a Budapest-based AI engineer building production ML, forecasting, RAG and distributed data platforms.",
+    "availability": "Open to conversations about ML, data platforms, software architecture and AI-enabled products",
+    "experience_label": "8+ years in software, data & machine learning",
+    "skill_chips": [
+      "LangGraph · RAG · LLM applications",
+      "Production ML systems",
+      "ML platform architecture",
+      "Business needs → production solutions",
+      "Stakeholder collaboration",
+      "Scalable software design",
+      "Demand forecasting",
+      "MLOps & model lifecycle",
+      "Distributed data engineering",
+      "Batch & real-time model serving",
+      "Spark performance optimization",
+      "Python · SQL · pytest",
+      "PySpark · Spark Streaming · Kafka",
+      "Azure · Databricks · dbt",
+      "scikit-learn · XGBoost · MLflow",
+      "BentoML · Airflow · API services",
+      "Docker · Kubernetes · IaC",
+      "GitHub Actions · Git · Linux",
+      "Datadog · monitoring · incident response",
+      "Test-driven development",
+      "Technical leadership · consulting"
+    ],
+    "selected_work": [
+      {
+        "title": "Independent AI projects",
+        "description": "Built a LangGraph-based data agent with governed, read-only SQL tools and an end-to-end RAG pipeline with fail-closed citation verification, plus an evidence-first job-analysis system with model benchmarking."
+      },
+      {
+        "title": "RAG for forecasting operations",
+        "description": "Built an internal Confluence assistant that answers stakeholder questions, retrieves forecast and sales-history data, and lets users manage local rules, overrides and custom sales logic."
+      },
+      {
+        "title": "Global sales forecasting",
+        "description": "Developed a lowest-granularity platform with Python, PySpark and Azure Databricks, extracting reusable capabilities from regional market requirements."
+      },
+      {
+        "title": "Production recommendation systems",
+        "description": "Operated live API and batch inference services, feature pipelines, model upgrades and A/B experiments for a multinational client."
+      },
+      {
+        "title": "Cloud data migration",
+        "description": "Moved legacy on-premises pipelines to cloud services during a six-month project, with Python data engineering and SQL Server database work."
+      }
+    ],
+    "ai_engineering": [
+      "Built an internal RAG assistant over Confluence documentation, extending it with structured forecast and sales-history retrieval.",
+      "Use GitHub Copilot and other AI tools for code generation, pull-request review, codebase exploration, drafting and proofreading, with human verification of all output.",
+      "Build reproducible local LLM benchmarks across model families and sizes, evaluating structured-output reliability, relevance, grounding, latency and resource use.",
+      "Understand LLM and RAG pipelines; have built RAG workflows with Hugging Face, Ollama, LangChain and ChromaDB.",
+      "Apply prompt engineering and current model capabilities, optimizing AI workflows for quality and responsible credit use."
+    ],
+    "contact_intro": "For collaboration, speaking, or a conversation about machine learning, data platforms, AI products and software architecture, reach me by email or LinkedIn.",
+    "contact_links": [
+      {
+        "label": "Email",
+        "icon": "✉️",
+        "url": "mailto:kerecsen.szabo@gmail.com"
+      },
+      {
+        "label": "GitHub",
+        "icon": "💻",
+        "url": "https://github.com/kerecsenszabo"
+      },
+      {
+        "label": "LinkedIn",
+        "icon": "🔗",
+        "url": "https://www.linkedin.com/in/kerecsenszabo/"
+      },
+      {
+        "label": "Strava",
+        "icon": "🏃",
+        "url": "https://www.strava.com/athletes/120392908"
+      }
+    ],
+    "privacy": "This site is designed with privacy in mind. No cookies, analytics, tracking pixels, or browser storage. The only information shared is what you explicitly send via email or third-party links. All data is yours to control."
+  },
   "summary": [
     "I turn complex business needs into reliable, scalable ML products, combining Python software engineering depth with production ML and data platform experience.",
     "Across 8+ years in software, data and machine learning, I have built forecasting and RAG-enabled applications, real-time model-serving systems and distributed data pipelines, working with stakeholders from requirements through deployment, testing and production support.",
@@ -57,6 +139,12 @@
       "company": "Independent AI Projects",
       "role": "AI Engineer",
       "dates": "2026 - Present",
+      "highlights": [
+        "Built a LangGraph-based data agent that routes requests between domain retrieval and governed SQL tools, returning cited answers, limitations, controlled refusals and execution traces.",
+        "Implemented read-only SQL safeguards using AST validation, single-statement SELECT policies, row limits and approved tool paths, with deterministic answer validation and safe fallback when model output failed.",
+        "Built an end-to-end RAG pipeline with chapter-aware chunking, local embeddings, cosine retrieval, metadata filters, structured generation and fail-closed citation verification, plus request tracing for model versions, evidence, verification outcomes and latency.",
+        "Built an evidence-first job-analysis system combining RAG, criterion extraction, requirement matching, audited LLM rewriting and model benchmarking for latency, token usage and estimated cost."
+      ],
       "bullets": [
         "Built a LangGraph-based data agent that routes requests between domain retrieval and governed SQL tools, returning cited answers, limitations, controlled refusals and execution traces.",
         "Implemented read-only SQL safeguards using AST validation, single-statement SELECT policies, row limits and approved tool paths, with deterministic answer validation and safe fallback when model output failed.",
@@ -69,6 +157,13 @@
       "company": "The Estée Lauder Companies Inc.",
       "role": "Machine Learning Engineer",
       "dates": "November 2025 - October 2026",
+      "highlights": [
+        "Built an internal RAG assistant over Confluence documentation for a global sales forecasting platform; extended it with forecast and sales-history retrieval and editable local rules, overrides and custom sales logic.",
+        "Built a lowest-granularity sales forecasting platform with Python and PySpark on Azure Databricks, developing advanced SQL transformations and validation with joins, window functions, DDL and DML.",
+        "Owned regional market requirements and turned them into reusable platform capabilities in partnership with planning, supply-chain and commercial stakeholders.",
+        "Developed and supported scikit-learn and XGBoost models in production, applying TDD, pytest, MLflow lineage and Spark performance tuning.",
+        "Supported and diagnosed incidents across application, data, integration and model layers; led design reviews, mentored engineers, served as code owner and coordinated monthly releases."
+      ],
       "bullets": [
         "Built an internal RAG assistant over Confluence documentation for a global sales forecasting platform.",
         "Extended the RAG assistant to retrieve forecast and sales-history data and answer questions from stakeholders and regional sales planners.",
@@ -96,6 +191,13 @@
       "company": "EPAM Systems Inc.",
       "role": "Machine Learning Engineer",
       "dates": "February 2023 - October 2025",
+      "highlights": [
+        "Delivered ML and data-engineering work for multinational clients in agile teams, including a one-month vaccine-demand forecasting MVP presented to the client.",
+        "Developed and operated live API-based recommender models for two years and built supporting batch inference; iterated on models and features with MLflow.",
+        "Built robust services with pytest, TDD, Airflow, GitHub Actions, BentoML, Docker, Kubernetes and infrastructure as code, including Datadog monitoring, retries, timeouts, error handling and health checks.",
+        "Supported SLOs and SLAs, diagnosed production incidents, benchmarked serving and tuned Spark workloads; managed gradual model upgrades and A/B experiments.",
+        "Built Spark Streaming and Kafka feature pipelines, worked primarily in Python with some Scala, and migrated legacy on-premises pipelines to cloud services using Python and SQL Server."
+      ],
       "bullets": [
         "Delivered ML and data-engineering work for multinational clients in agile teams.",
         "Rapidly prototyped an MVP for forecasting global vaccine needs using available data during a one-month project.",
@@ -131,6 +233,11 @@
       "company": "Drem Innovation and Consulting Ltd.",
       "role": "Software Engineer",
       "dates": "July 2018 - January 2023",
+      "highlights": [
+        "Developed embedded microprocessor software in C and PC applications in C++ for projects across multiple domains within a startup incubator.",
+        "Built time-critical actuator-control systems, server-based data-collection services, and data-storage and visualization tools.",
+        "Supported startups end to end across hardware and software, from PCB design through PC applications, and progressed from Junior Software Engineer to Software Engineer."
+      ],
       "bullets": [
         "Developed embedded microprocessor software in C within a startup incubator.",
         "Built PC applications in C++ for projects across multiple domains.",

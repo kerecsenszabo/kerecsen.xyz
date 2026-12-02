@@ -1,6 +1,6 @@
 # [kerecsen.xyz](https://kerecsen.xyz)
 
-Personal site and CV of **Kerecsen Szabó** — Machine Learning Engineer.
+Personal site and CV of **Kerecsen Szabó** — AI Engineer.
 
 - 📧 kerecsen.szabo@gmail.com
 - 📞 +36 30 345 3195
@@ -111,4 +111,4 @@ I apply test-driven development and clean-code practices to build cloud-native a
 
 ---
 
-*This README is generated from [`data/cv.json`](data/cv.json), the single source of truth for the CV content.*
+*This README and [kerecsen.xyz](https://kerecsen.xyz/) are generated from [`data/cv.json`](data/cv.json), the single source of truth for the CV content.*

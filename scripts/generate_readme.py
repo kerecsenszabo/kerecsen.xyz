@@ -20,7 +20,7 @@ def main() -> None:
 
     add(f"# [kerecsen.xyz](https://kerecsen.xyz)")
     add("")
-    add(f"Personal site and CV of **{cv['name']}** — Machine Learning Engineer.")
+    add(f"Personal site and CV of **{cv['name']}** — {cv['title']}.")
     add("")
     add(f"- 📧 {cv['email']}")
     add(f"- 📞 {cv['phone']}")
@@ -82,8 +82,9 @@ def main() -> None:
     add("---")
     add("")
     add(
-        "*This README is generated from [`data/cv.json`](data/cv.json),"
-        " the single source of truth for the CV content.*"
+        "*This README and [kerecsen.xyz](https://kerecsen.xyz/) are generated"
+        " from [`data/cv.json`](data/cv.json), the single source of truth for"
+        " the CV content.*"
     )
     add("")
 
