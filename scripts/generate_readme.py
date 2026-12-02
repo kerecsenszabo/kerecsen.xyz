@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Generate README.md from data/cv.json.
+
+Run: python3 scripts/generate_readme.py
+"""
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CV_PATH = ROOT / "data" / "cv.json"
+README_PATH = ROOT / "README.md"
+
+
+def main() -> None:
+    cv = json.loads(CV_PATH.read_text(encoding="utf-8"))
+
+    lines: list[str] = []
+    add = lines.append
+
+    add(f"# [kerecsen.xyz](https://kerecsen.xyz)")
+    add("")
+    add(f"Personal site and CV of **{cv['name']}** — Machine Learning Engineer.")
+    add("")
+    add(f"- 📧 {cv['email']}")
+    add(f"- 📞 {cv['phone']}")
+    add(f"- 📍 {cv['location']}")
+    linkedin = next((l for l in cv["links"] if "linkedin.com" in l), None)
+    github = next((l for l in cv["links"] if "github.com" in l), None)
+    add(
+        f"- 🔗 [{linkedin}](https://{linkedin}) · [{github}](https://{github})"
+    )
+    add("")
+
+    add("## Summary")
+    add("")
+    for paragraph in cv["summary"]:
+        add(paragraph)
+        add("")
+
+    add("## Experience")
+    add("")
+    for job in cv["experience"]:
+        add(f"### {job['role']} — {job['company']} ({job['dates']})")
+        add("")
+        for bullet in job["bullets"]:
+            add(f"- {bullet}")
+        add("")
+
+    add("## Education")
+    add("")
+    for edu in cv["education"]:
+        add(
+            f"- **{edu['institution']}** — {edu['degree']} ({edu['dates']})"
+        )
+    add("")
+
+    if cv.get("publications"):
+        add("## Publications")
+        add("")
+        for pub in cv["publications"]:
+            add(
+                f"- **{pub['title']}** — {pub['publisher']}, {pub['date']}"
+                f" ([DOI: {pub['doi']}](https://doi.org/{pub['doi']}))"
+            )
+        add("")
+
+    if cv.get("certifications"):
+        add("## Certifications")
+        add("")
+        for cert in cv["certifications"]:
+            add(f"- {cert['name']} — {cert['issuer']}")
+        add("")
+
+    if cv.get("languages"):
+        add("## Languages")
+        add("")
+        for lang in cv["languages"]:
+            add(f"- {lang['name']} — {lang['proficiency']}")
+        add("")
+
+    add("---")
+    add("")
+    add(
+        "*This README is generated from [`data/cv.json`](data/cv.json),"
+        " the single source of truth for the CV content.*"
+    )
+    add("")
+
+    README_PATH.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote {README_PATH}")
+
+
+if __name__ == "__main__":
+    main()

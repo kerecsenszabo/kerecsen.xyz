@@ -1,1 +1,114 @@
 # [kerecsen.xyz](https://kerecsen.xyz)
+
+Personal site and CV of **Kerecsen Szabó** — Machine Learning Engineer.
+
+- 📧 kerecsen.szabo@gmail.com
+- 📞 +36 30 345 3195
+- 📍 Budapest, Hungary
+- 🔗 [linkedin.com/in/kerecsenszabo](https://linkedin.com/in/kerecsenszabo) · [github.com/kerecsenszabo](https://github.com/kerecsenszabo)
+
+## Summary
+
+I turn complex business needs into reliable, scalable ML products, combining Python software engineering depth with production ML and data platform experience.
+
+Across 8+ years in software, data and machine learning, I have built forecasting and RAG-enabled applications, real-time model-serving systems and distributed data pipelines, working with stakeholders from requirements through deployment, testing and production support.
+
+I apply test-driven development and clean-code practices to build cloud-native applications optimised for distributed computing.
+
+## Experience
+
+### AI Engineer — Independent AI Projects (2026 - Present)
+
+- Built a LangGraph-based data agent that routes requests between domain retrieval and governed SQL tools, returning cited answers, limitations, controlled refusals and execution traces.
+- Implemented read-only SQL safeguards using AST validation, single-statement SELECT policies, row limits and approved tool paths, with deterministic answer validation and safe fallback when model output failed.
+- Built an end-to-end RAG pipeline with chapter-aware chunking, local embeddings, cosine retrieval, metadata filters, structured generation and fail-closed citation verification.
+- Added request tracing for model and embedding versions, retrieved and cited evidence, verification outcomes, fallback state and end-to-end latency.
+- Built an evidence-first job-analysis system combining RAG, criterion extraction, requirement matching, audited LLM rewriting and model benchmarking for latency, token usage and estimated cost.
+
+### Machine Learning Engineer — The Estée Lauder Companies Inc. (November 2025 - October 2026)
+
+- Built an internal RAG assistant over Confluence documentation for a global sales forecasting platform.
+- Extended the RAG assistant to retrieve forecast and sales-history data and answer questions from stakeholders and regional sales planners.
+- Enabled chatbot users to read, add and modify local rule sets, overrides and custom sales logic to enhance forecasts.
+- Built a global sales forecasting platform at the lowest level of granularity using Python and PySpark on Azure Databricks.
+- Developed advanced SQL transformations and validation logic using joins, window functions, DDL and DML.
+- Owned market-specific forecasting requirements across regional markets.
+- Built reusable forecasting capabilities for the global platform from market-specific requirements.
+- Partnered with planning, supply-chain and commercial stakeholders to translate market needs into production workflows.
+- Wrote automated unit tests for forecasting workflows with pytest.
+- Applied test-driven development and clean-code practices across forecasting workflows.
+- Supported live production services across application, data, integration and model layers.
+- Diagnosed production incidents across application, data, integration and model layers.
+- Led design and architecture reviews for forecasting workflows.
+- Mentored engineers across forecasting workflows.
+- Drove incremental technical-debt reduction through documentation, code reviews and clean-code improvements.
+- Served as a GitHub code owner for final pull-request reviews and approvals.
+- Coordinated monthly code releases across the forecasting platform.
+- Tracked model experiments, lineage and production use through MLflow.
+- Developed and supported scikit-learn and XGBoost forecasting models in production.
+- Tuned Spark workloads and resource allocation to improve scalability and production reliability.
+
+### Machine Learning Engineer — EPAM Systems Inc. (February 2023 - October 2025)
+
+- Delivered ML and data-engineering work for multinational clients in agile teams.
+- Rapidly prototyped an MVP for forecasting global vaccine needs using available data during a one-month project.
+- Presented the vaccine-demand forecasting MVP to the client.
+- Developed live API-based recommender models.
+- Operated live API-based recommender models for two years.
+- Built batch inference services supporting the recommender models.
+- Iterated on recommender models using experiment tracking in MLflow.
+- Iterated on feature engineering for recommender models using experiment tracking in MLflow.
+- Wrote automated unit tests for ML and data services with pytest.
+- Applied test-driven development and clean-code practices across ML and data services.
+- Scheduled batch model inference and data pipelines with Apache Airflow.
+- Built GitHub Actions workflows to automate model training and deployment.
+- Deployed API-based and batch inference model services using BentoML and Docker containers on Kubernetes.
+- Configured model-serving infrastructure using infrastructure-as-code practices.
+- Operated live model services with logging and monitoring in Datadog.
+- Implemented retries, timeouts, error handling and health checks for live model services.
+- Built live feature-engineering pipelines using Spark Streaming and Kafka.
+- Worked primarily in Python with some Scala.
+- Supported production services to meet SLOs and SLAs.
+- Diagnosed incidents across application, data, integration and model layers.
+- Benchmarked live model serving to assess performance and production readiness.
+- Performance-tested Spark workloads.
+- Tuned Spark workloads and resource allocation for production performance.
+- Tracked A/B experiments for model upgrades.
+- Introduced model upgrades gradually to manage deployment risk.
+- Migrated legacy on-premises data pipelines to cloud services during a six-month project.
+- Performed data and feature engineering in Python for the cloud migration.
+- Used SQL Server DDL and DML for database management during the cloud migration.
+
+### Software Engineer — Drem Innovation and Consulting Ltd. (July 2018 - January 2023)
+
+- Developed embedded microprocessor software in C within a startup incubator.
+- Built PC applications in C++ for projects across multiple domains.
+- Built time-critical actuator-control systems.
+- Built server-based data-collection services.
+- Built data-storage and data-visualization tools.
+- Supported startups end to end across complete hardware and software solutions, from PCB design through PC applications.
+- Collaborated with founders and domain experts to turn early-stage ideas into working products.
+- Progressed from Junior Software Engineer to Software Engineer with increasing responsibility for architecture, implementation and delivery.
+
+## Education
+
+- **Óbuda University** — Master of Science (MSc), Computer Engineering (2020 - 2022)
+- **Óbuda University** — Bachelor of Science (BSc), Mechatronics Engineering (2014 - 2018)
+
+## Publications
+
+- **Evaluating the Socioeconomic Status of a Large Social Event Attendees** — IEEE, 25 October 2022 ([DOI: 10.1109/SACI55618.2022.9919469](https://doi.org/10.1109/SACI55618.2022.9919469))
+
+## Certifications
+
+- Databricks Certified Associate Developer for Apache Spark 3.0 — Databricks
+
+## Languages
+
+- English — Fluent
+- Hungarian — Native
+- German — Basic
+
+---
+
+*This README is generated from [`data/cv.json`](data/cv.json), the single source of truth for the CV content.*
