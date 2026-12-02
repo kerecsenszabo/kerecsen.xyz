@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="description" content="Kerecsen Szabó is a Budapest-based machine learning engineer building production ML, forecasting, RAG and distributed data platforms." />
-  <title>Kerecsen Szabó – Machine Learning Engineer</title>
+  <meta name="description" content="Kerecsen Szabó is a Budapest-based AI engineer building production ML, forecasting, RAG and distributed data platforms." />
+  <title>Kerecsen Szabó – AI Engineer</title>
+  <meta property="og:title" content="Kerecsen Szabó – AI Engineer" />
+  <meta property="og:description" content="Budapest-based AI engineer building production ML, forecasting, RAG and distributed data platforms." />
+  <meta property="og:url" content="https://kerecsen.xyz/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2322c55e'/><stop offset='0.5' stop-color='%230ea5e9'/><stop offset='1' stop-color='%23a855f7'/></linearGradient></defs><rect width='64' height='64' rx='32' fill='url(%23g)'/><text x='32' y='43' font-family='system-ui, sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'>K</text></svg>" />
   <style>
     :root {
       --bg: #050816;
@@ -390,7 +395,7 @@
         </div>
         <div>
           <div class="brand-title">Kerecsen Szabó</div>
-          <div class="brand-sub">Machine Learning Engineer · Budapest, Hungary</div>
+          <div class="brand-sub">AI Engineer · Budapest, Hungary</div>
         </div>
       </a>
       <nav>
@@ -410,7 +415,7 @@
             <span class="pill-dot"></span>
             Open to conversations about ML, data platforms, software architecture and AI-enabled products
           </div>
-          <h1>Machine Learning Engineer</h1>
+          <h1>AI Engineer</h1>
           <p class="hero-subtitle">
             I turn complex business needs into reliable, scalable ML products, combining Python software engineering depth with production ML and data platform experience.
           </p>
@@ -426,6 +431,7 @@
         <section class="stack" id="skills">
           <div class="section-title">Core skills & tools</div>
           <div class="chips">
+            <div class="chip">LangGraph · RAG · LLM applications</div>
             <div class="chip">Production ML systems</div>
             <div class="chip">ML platform architecture</div>
             <div class="chip">Business needs → production solutions</div>
@@ -461,6 +467,7 @@
         <section class="sidebar-card" id="projects">
           <h2>Selected work & research</h2>
           <ul class="muted">
+            <li><strong>Independent AI projects:</strong> Built a LangGraph-based data agent with governed, read-only SQL tools and an end-to-end RAG pipeline with fail-closed citation verification, plus an evidence-first job-analysis system with model benchmarking.</li>
             <li><strong>RAG for forecasting operations:</strong> Built an internal Confluence assistant that answers stakeholder questions, retrieves forecast and sales-history data, and lets users manage local rules, overrides and custom sales logic.</li>
             <li><strong>Global sales forecasting:</strong> Developed a lowest-granularity platform with Python, PySpark and Azure Databricks, extracting reusable capabilities from regional market requirements.</li>
             <li><strong>Production recommendation systems:</strong> Operated live API and batch inference services, feature pipelines, model upgrades and A/B experiments for a multinational client.</li>
@@ -519,6 +526,16 @@
         <section class="sidebar-card" id="experience">
           <h2>Experience</h2>
           <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-title">AI Engineer</div>
+              <div class="timeline-meta">Independent AI Projects · 2026 – Present</div>
+              <ul class="muted">
+                <li>Built a LangGraph-based data agent that routes requests between domain retrieval and governed SQL tools, returning cited answers, limitations, controlled refusals and execution traces.</li>
+                <li>Implemented read-only SQL safeguards using AST validation, single-statement SELECT policies, row limits and approved tool paths, with deterministic answer validation and safe fallback when model output failed.</li>
+                <li>Built an end-to-end RAG pipeline with chapter-aware chunking, local embeddings, cosine retrieval, metadata filters, structured generation and fail-closed citation verification, plus request tracing for model versions, evidence, verification outcomes and latency.</li>
+                <li>Built an evidence-first job-analysis system combining RAG, criterion extraction, requirement matching, audited LLM rewriting and model benchmarking for latency, token usage and estimated cost.</li>
+              </ul>
+            </div>
             <div class="timeline-item">
               <div class="timeline-title">Machine Learning Engineer</div>
               <div class="timeline-meta">The Estée Lauder Companies Inc. · Nov 2025 – Oct 2026</div>
