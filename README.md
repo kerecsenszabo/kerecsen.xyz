@@ -9,11 +9,11 @@ Personal site and CV of **Kerecsen Szabó** — AI Engineer.
 
 ## Summary
 
-I turn complex business needs into reliable, scalable ML products, combining Python software engineering depth with production ML and data platform experience.
+I build LLM-powered applications that connect language models to trusted data and business workflows. My focus is retrieval-augmented generation (RAG), tool-using agents, and the engineering practices that make AI outputs grounded, measurable, and reliable.
 
-Across 8+ years in software, data and machine learning, I have built forecasting and RAG-enabled applications, real-time model-serving systems and distributed data pipelines, working with stakeholders from requirements through deployment, testing and production support.
+Across 8+ years in software engineering, data, and machine learning, I have delivered an internal RAG assistant, end-to-end retrieval pipelines, governed SQL agents, and production forecasting and recommendation systems.
 
-I apply test-driven development and clean-code practices to build cloud-native applications optimised for distributed computing.
+I take products from stakeholder needs through architecture and deployment, drawing on Python, distributed data platforms, cloud infrastructure, testing, evaluation, and observability to support dependable operation.
 
 ## Experience
 
