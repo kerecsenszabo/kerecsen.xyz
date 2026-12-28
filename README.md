@@ -9,11 +9,11 @@ Personal site and CV of **Kerecsen Szabó** — AI Engineer.
 
 ## Summary
 
-I build LLM-powered applications that connect language models to trusted data and business workflows. My focus is retrieval-augmented generation (RAG), tool-using agents, and the engineering practices that make AI outputs grounded, measurable, and reliable.
+I build production AI and machine-learning platforms on Azure, connecting models to trusted data with secure, observable engineering practices. My work spans RAG, agents, data pipelines, infrastructure as code and cloud operations.
 
 Across 8+ years in software engineering, data, and machine learning, I have delivered an internal RAG assistant, end-to-end retrieval pipelines, governed SQL agents, and production forecasting and recommendation systems.
 
-I take products from stakeholder needs through architecture and deployment, drawing on Python, distributed data platforms, cloud infrastructure, testing, evaluation, and observability to support dependable operation.
+I provision cloud infrastructure, manage cost and capacity, and create reusable architectures, onboarding materials and technical guidance that help other teams build and operate AI solutions.
 
 ## Experience
 
@@ -30,6 +30,11 @@ I take products from stakeholder needs through architecture and deployment, draw
 - Built an internal RAG assistant over Confluence documentation for a global sales forecasting platform.
 - Extended the RAG assistant to retrieve forecast and sales-history data and answer questions from stakeholders and regional sales planners.
 - Enabled chatbot users to read, add and modify local rule sets, overrides and custom sales logic to enhance forecasts.
+- Provisioned and operated production data, ML and AI pipelines across the Microsoft Azure ecosystem, including Azure Databricks, storage, data processing, model serving and supporting platform services.
+- Managed cloud costs through resource tagging, budgets, consumption alerts, per-team usage attribution and capacity forecasting.
+- Coordinated cost optimisation by reviewing resource utilisation and capacity forecasts, resizing or removing unused resources, and tuning workloads to control spend and improve production reliability.
+- Created reusable reference architectures, deployment patterns and shared infrastructure components for production AI and data solutions.
+- Onboarded engineering and data teams to the Azure platform, answered technical questions and developed training and enablement materials for deployment, operations and security practices.
 - Built a global sales forecasting platform at the lowest level of granularity using Python and PySpark on Azure Databricks.
 - Developed advanced SQL transformations and validation logic using joins, window functions, DDL and DML.
 - Owned market-specific forecasting requirements across regional markets.
@@ -75,6 +80,10 @@ I take products from stakeholder needs through architecture and deployment, draw
 - Tuned Spark workloads and resource allocation for production performance.
 - Tracked A/B experiments for model upgrades.
 - Introduced model upgrades gradually to manage deployment risk.
+- Managed cloud costs through resource tagging, budgets, alerts and usage attribution for production ML services.
+- Forecast capacity, reviewed resource utilisation and coordinated resizing or removal of unused infrastructure with service owners.
+- Created reusable reference architectures and deployment patterns for production ML services.
+- Onboarded engineers and client teams to shared ML platform practices, answered technical questions and developed training and enablement materials.
 - Migrated legacy on-premises data pipelines to cloud services during a six-month project.
 - Performed data and feature engineering in Python for the cloud migration.
 - Used SQL Server DDL and DML for database management during the cloud migration.

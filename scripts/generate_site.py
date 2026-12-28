@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate index.html from data/cv.json.
+"""Generate index.html from data/cv.json using the Blueprint design.
 
 Run: python3 scripts/generate_site.py
 """
 
 import json
+import re
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -15,6 +16,39 @@ CV_PATH = ROOT / "data" / "cv.json"
 INDEX_PATH = ROOT / "index.html"
 SITE_URL = "https://kerecsen.xyz/"
 TIMEZONE = ZoneInfo("Europe/Budapest")
+
+# Short editorial labels used by the Blueprint layout.
+FOCUS_LINE = "Production ML · RAG · Agents"
+PLATFORM_LINE = "Azure · Databricks · Kubernetes"
+TICKER_ITEMS = (
+    "Production ML",
+    "RAG & agents",
+    "Azure data & AI",
+    "MLOps",
+    "Cloud cost governance",
+    "Python · PySpark · SQL",
+)
+
+ICONS = {
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "up-right": '<path d="M7 17 17 7M8 7h9v9"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    "github": (
+        '<path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 '
+        '7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69'
+        '-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55'
+        '-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18'
+        'a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 '
+        '0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12'
+        'C23.5 5.65 18.35.5 12 .5Z"/>'
+    ),
+    "linkedin": (
+        '<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05'
+        'c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 '
+        '1.43-2.11 2.9V21h-4V9Z"/>'
+    ),
+    "strava": '<path d="M13.5 2.5 4.5 15h5.8L9 22l9.5-13h-6l1-6.5Z"/>',
+}
 
 
 def text(value: object) -> str:
@@ -27,117 +61,60 @@ def attr(value: object) -> str:
     return escape(str(value), quote=True)
 
 
-def render_chips(items: list[str]) -> list[str]:
-    return [f'            <div class="chip">{text(item)}</div>' for item in items]
+def link_attrs(url: str) -> str:
+    href = f'href="{attr(url)}"'
+    if url.startswith(("mailto:", "tel:")):
+        return href
+    return f'{href} target="_blank" rel="noopener noreferrer"'
 
 
-def render_bullets(items: list[str]) -> list[str]:
-    return [f"                <li>{text(item)}</li>" for item in items]
+def icon(name: str) -> str:
+    return (
+        '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+    )
 
 
-def render_experience(jobs: list[dict]) -> list[str]:
-    lines = [
-        '        <section class="sidebar-card" id="experience">',
-        "          <h2>Experience</h2>",
-        '          <div class="timeline">',
-    ]
+def contact_arrow(label: str) -> str:
+    return "arrow" if label.lower() == "email" else "up-right"
 
-    for job in jobs:
-        highlights = job.get("highlights") or job["bullets"][:4]
+
+def render_bullets(items: list[str], indent: str = "              ") -> list[str]:
+    return [f"{indent}<li>{text(item)}</li>" for item in items]
+
+
+def render_publications(publications: list[dict]) -> list[str]:
+    lines: list[str] = []
+    for publication in publications:
+        doi_url = f"https://doi.org/{publication['doi']}"
         lines.extend(
             [
-                '            <div class="timeline-item">',
-                f'              <div class="timeline-title">{text(job["role"])}</div>',
+                '          <div class="pub">',
+                '            <span class="pub-label">Publication</span>',
+                f'            <a {link_attrs(doi_url)}>“{text(publication["title"])}”</a>',
                 (
-                    '              <div class="timeline-meta">'
-                    f'{text(job["company"])} · {text(job["dates"])}'
-                    "</div>"
+                    '            <span class="pub-meta">'
+                    f'{text(publication["publisher"])} · {text(publication["date"])}'
+                    "</span>"
                 ),
-                '              <ul class="muted">',
-                *render_bullets(highlights),
-                "              </ul>",
-                "            </div>",
+                "          </div>",
             ]
         )
-
-    lines.extend(["          </div>", "        </section>"])
-    return lines
-
-
-def render_education(education: list[dict]) -> list[str]:
-    lines = [
-        '        <section class="sidebar-card" id="education">',
-        "          <h2>Education</h2>",
-        '          <div class="timeline">',
-    ]
-
-    for item in education:
-        lines.extend(
-            [
-                '            <div class="timeline-item">',
-                f'              <div class="timeline-title">{text(item["degree"])}</div>',
-                (
-                    '              <div class="timeline-meta">'
-                    f'{text(item["institution"])} · {text(item["dates"])}'
-                    "</div>"
-                ),
-                "            </div>",
-            ]
-        )
-
-    lines.extend(["          </div>", "        </section>"])
-    return lines
-
-
-def render_certifications(certifications: list[dict]) -> list[str]:
-    if not certifications:
-        return []
-
-    lines = [
-        '        <section class="sidebar-card" id="certs">',
-        "          <h2>Certification</h2>",
-        '          <ul class="muted">',
-    ]
-    for cert in certifications:
-        lines.append(
-            "            <li><strong>"
-            f"{text(cert['name'])}</strong> · {text(cert['issuer'])}</li>"
-        )
-    lines.extend(["          </ul>", "        </section>"])
-    return lines
-
-
-def render_contact(site: dict) -> list[str]:
-    lines = [
-        '        <section class="sidebar-card" id="contact">',
-        "          <h2>Contact</h2>",
-        f'          <p class="muted">\n            {text(site["contact_intro"])}\n          </p>',
-        '          <div class="link-row">',
-    ]
-
-    for link in site["contact_links"]:
-        external = not link["url"].startswith("mailto:")
-        target = ' target="_blank" rel="noopener noreferrer"' if external else ""
-        lines.extend(
-            [
-                f'            <a class="link-pill" href="{attr(link["url"])}"{target}>',
-                f'              <span class="icon" aria-hidden="true">{text(link["icon"])}</span>',
-                f'              <span>{text(link["label"])}</span>',
-                "            </a>",
-            ]
-        )
-
-    lines.extend(["          </div>", "        </section>"])
     return lines
 
 
 def build_page(cv: dict, updated: datetime) -> str:
     site = cv["website"]
     summary = cv["summary"]
-    hero_body = " ".join(summary[1:])
     page_title = f"{cv['name']} – {cv['title']}"
     updated_iso = updated.date().isoformat()
     updated_label = f"{updated.day} {updated.strftime('%B %Y')}"
+    city = cv["location"].split(",")[0].strip()
+
+    experience_label = site["experience_label"]
+    years_match = re.match(r"^(\d+\+)\s*(.*)$", experience_label)
+    years = years_match.group(1) if years_match else "8+"
+    years_rest = years_match.group(2) if years_match else experience_label
 
     lines = [
         "<!DOCTYPE html>",
@@ -147,7 +124,7 @@ def build_page(cv: dict, updated: datetime) -> str:
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
         '  <meta name="referrer" content="no-referrer">',
         f'  <meta name="description" content="{attr(site["description"])}">',
-        '  <meta name="theme-color" content="#020617">',
+        '  <meta name="theme-color" content="#f4f6fa">',
         f"  <title>{text(page_title)}</title>",
         f'  <link rel="canonical" href="{SITE_URL}">',
         f'  <meta property="og:title" content="{attr(page_title)}">',
@@ -158,143 +135,246 @@ def build_page(cv: dict, updated: datetime) -> str:
         '  <link rel="stylesheet" href="/assets/styles.css">',
         "</head>",
         "<body>",
-        '  <a class="skip-link" href="#main-content">Skip to content</a>',
-        '  <div class="wrapper">',
-        "    <header>",
-        '      <a class="brand" href="/">',
-        '        <div class="avatar">',
-        '          <div class="avatar-inner" aria-hidden="true">K</div>',
-        "        </div>",
-        "        <div>",
-        f'          <div class="brand-title">{text(cv["name"])}</div>',
+        '  <a class="skip-link" href="#main">Skip to content</a>',
+        '  <div class="utility">',
+        '    <div class="wrap utility-inner">',
+        "      <span>Production ML · RAG · Azure</span>",
+        f'      <a href="#contact">Open to conversations {icon("arrow")}</a>',
+        "    </div>",
+        "  </div>",
+        '  <header class="site-head" id="top">',
+        '    <div class="wrap head-inner">',
+        '      <a class="brand" href="#top" aria-label="Kerecsen Szabó — back to top">',
+        '        <span class="brand-mark" aria-hidden="true">KS</span>',
         (
-            '          <div class="brand-sub">'
-            f'{text(cv["title"])} · {text(cv["location"])}'
-            "</div>"
+            '        <span class="brand-copy"><strong>'
+            f'{text(cv["name"])}</strong><span>{text(cv["title"])} · {text(city)}</span></span>'
         ),
-        "        </div>",
         "      </a>",
-        '      <nav aria-label="Primary navigation">',
-        '        <a href="#about">About</a>',
-        '        <a href="#experience">Experience</a>',
-        '        <a href="#skills">Skills</a>',
-        '        <a href="#education">Education</a>',
-        '        <a href="#contact">Contact</a>',
+        '      <nav aria-label="Primary">',
+        '        <a href="#work"><span>01</span>Work</a>',
+        '        <a href="#experience"><span>02</span>Experience</a>',
+        '        <a href="#skills"><span>03</span>Skills</a>',
+        '        <a href="#contact"><span>06</span>Contact</a>',
         "      </nav>",
-        "    </header>",
+        "    </div>",
+        "  </header>",
         "",
-        '    <main id="main-content">',
-        '      <div class="content-main">',
-        '        <section class="hero" id="about">',
-        '          <div class="pill">',
-        '            <span class="pill-dot" aria-hidden="true"></span>',
-        f"            {text(site['availability'])}",
+        '  <main id="main">',
+        '    <div class="wrap">',
+        '      <section class="hero" aria-labelledby="hero-title">',
+        '        <div class="hero-copy">',
+        '          <p class="tag">',
+        f'            <span>{text(cv["title"])}</span><span>{text(cv["location"])}</span><span>{text(years)} yrs</span>',
+        "          </p>",
+        '          <h1 id="hero-title">Production AI,<br><span>engineered<br>end to end.</span></h1>',
+        f'          <p class="lead">{text(summary[0])}</p>',
+        '          <div class="hero-actions">',
+        f'            <a class="btn btn-primary" href="mailto:{attr(cv["email"])}">Start a conversation {icon("arrow")}</a>',
+        '            <a class="btn btn-ghost" href="#work">See selected work</a>',
         "          </div>",
-        f"          <h1>{text(cv['title'])}</h1>",
-        f'          <p class="hero-subtitle">\n            {text(summary[0])}\n          </p>',
-        '          <div class="hero-meta">',
-        f"            <span>{text(site['experience_label'])}</span>",
-        f"            <span>{text(cv['location'])}</span>",
-        "          </div>",
-        f'          <p class="hero-body">\n            {text(hero_body)}\n          </p>',
-        "        </section>",
+        "        </div>",
+        '        <aside class="spec" aria-label="At a glance">',
+        '          <div class="spec-top"><span>Spec / 001</span><span class="spec-cross" aria-hidden="true">+</span></div>',
+        (
+            '          <div class="spec-big"><strong>'
+            f'{text(years)}</strong><span>{text(years_rest)}</span></div>'
+        ),
+        '          <dl class="spec-list">',
+        f'            <div><dt>Focus</dt><dd>{text(FOCUS_LINE)}</dd></div>',
+        f'            <div><dt>Platform</dt><dd>{text(PLATFORM_LINE)}</dd></div>',
+        (
+            '            <div><dt>Status</dt><dd><span class="spec-dot" aria-hidden="true"></span>'
+            f'{text(site["availability"])}</dd></div>'
+        ),
+        "          </dl>",
+        "        </aside>",
+        "      </section>",
+        "    </div>",
         "",
-        '        <section class="stack" id="skills">',
-        '          <div class="section-title">Core skills &amp; tools</div>',
-        '          <div class="chips">',
-        *render_chips(site["skill_chips"]),
-        "          </div>",
-        "        </section>",
+        '    <div class="ticker" aria-hidden="true">',
+        '      <div class="wrap ticker-inner">',
+        "        " + "".join(f"<span>{text(item)}</span>" for item in TICKER_ITEMS),
+        "      </div>",
+        "    </div>",
         "",
-        '        <section class="stack" id="languages">',
-        '          <div class="section-title">Languages</div>',
-        '          <div class="chips">',
+        '    <div class="wrap">',
+        '      <section class="block" id="work" aria-labelledby="work-title">',
+        '        <header class="block-head">',
+        '          <span class="index">01</span>',
+        '          <h2 id="work-title">Selected work</h2>',
+        '          <span class="head-rule" aria-hidden="true"></span>',
+        "        </header>",
+        '        <div class="work-grid">',
     ]
 
-    for language in cv["languages"]:
-        lines.append(
-            '            <div class="chip">'
-            f'{text(language["name"])} · {text(language["proficiency"])}'
-            "</div>"
+    for i, project in enumerate(site["selected_work"], start=1):
+        lines.extend(
+            [
+                '          <article class="work-card">',
+                f'            <span class="work-num">{i:02d}</span>',
+                f'            <h3>{text(project["title"])}</h3>',
+                f'            <p>{text(project["description"])}</p>',
+                "          </article>",
+            ]
         )
 
+    lines.extend(render_publications(cv.get("publications", [])))
+    lines.extend(
+        [
+            "        </div>",
+            "      </section>",
+            "",
+            '      <section class="block" id="experience" aria-labelledby="experience-title">',
+            '        <header class="block-head">',
+            '          <span class="index">02</span>',
+            '          <h2 id="experience-title">Experience</h2>',
+            '          <span class="head-rule" aria-hidden="true"></span>',
+            "        </header>",
+            '        <div class="jobs">',
+        ]
+    )
+
+    for job in cv["experience"]:
+        highlights = job.get("highlights") or job["bullets"][:4]
+        lines.extend(
+            [
+                '          <article class="job">',
+                '            <div class="job-aside">',
+                f'              <span class="dates">{text(job["dates"])}</span>',
+                f'              <h3>{text(job["role"])}</h3>',
+                f'              <p class="company">{text(job["company"])}</p>',
+                "            </div>",
+                '            <ul class="bullets">',
+                *render_bullets(highlights),
+                "            </ul>",
+                "          </article>",
+            ]
+        )
+
+    lines.extend(
+        [
+            "        </div>",
+            "      </section>",
+            "",
+            '      <section class="block" id="skills" aria-labelledby="skills-title">',
+            '        <header class="block-head">',
+            '          <span class="index">03</span>',
+            '          <h2 id="skills-title">Capabilities</h2>',
+            '          <span class="head-rule" aria-hidden="true"></span>',
+            "        </header>",
+            '        <ul class="skill-grid">',
+        ]
+    )
+    for i, chip in enumerate(site["skill_chips"], start=1):
+        lines.append(
+            f'          <li><span class="skill-num">{i:02d}</span><span class="skill-name">{text(chip)}</span></li>'
+        )
+    lines.extend(
+        [
+            "        </ul>",
+            '        <div class="lang-row">',
+            '          <span class="lang-label">Languages</span>',
+        ]
+    )
+    for language in cv["languages"]:
+        lines.append(
+            f'          <span class="lang">{text(language["name"])} · {text(language["proficiency"])}</span>'
+        )
+    lines.extend(
+        [
+            "        </div>",
+            "      </section>",
+            "",
+            '      <div class="two-col">',
+            '        <section class="block block-sub" id="ai-work" aria-labelledby="ai-work-title">',
+            '          <header class="block-head">',
+            '            <span class="index">04</span>',
+            '            <h2 id="ai-work-title">AI-assisted engineering</h2>',
+            '            <span class="head-rule" aria-hidden="true"></span>',
+            "          </header>",
+            '          <ol class="notes">',
+        ]
+    )
+    for i, note in enumerate(site["ai_engineering"], start=1):
+        lines.append(
+            f'            <li><span class="note-num">{i:02d}</span><p>{text(note)}</p></li>'
+        )
+    lines.extend(
+        [
+            "          </ol>",
+            "        </section>",
+            "",
+            '        <section class="block block-sub" id="credentials" aria-labelledby="credentials-title">',
+            '          <header class="block-head">',
+            '            <span class="index">05</span>',
+            '            <h2 id="credentials-title">Education &amp; credentials</h2>',
+            '            <span class="head-rule" aria-hidden="true"></span>',
+            "          </header>",
+            '          <div class="cred">',
+        ]
+    )
+    for item in cv["education"]:
+        lines.extend(
+            [
+                '            <div class="cred-item">',
+                f'              <strong>{text(item["degree"])}</strong>',
+                f'              <span>{text(item["institution"])} · {text(item["dates"])}</span>',
+                "            </div>",
+            ]
+        )
+    for cert in cv.get("certifications", []):
+        lines.extend(
+            [
+                '            <div class="cred-item">',
+                f'              <strong>{text(cert["name"])}</strong>',
+                f'              <span>{text(cert["issuer"])}</span>',
+                "            </div>",
+            ]
+        )
     lines.extend(
         [
             "          </div>",
             "        </section>",
+            "      </div>",
             "",
-            '        <section class="sidebar-card" id="projects">',
-            "          <h2>Selected work &amp; research</h2>",
-            '          <ul class="muted">',
+            '      <section class="contact" id="contact" aria-labelledby="contact-title">',
+            '        <div class="contact-copy">',
+            '          <span class="contact-kicker">06 / Contact</span>',
+            '          <h2 id="contact-title">Have a system to build?</h2>',
+            f'          <p>{text(site["contact_intro"])}</p>',
+            "        </div>",
+            '        <div class="contact-links">',
         ]
     )
-
-    for project in site["selected_work"]:
+    for link in site["contact_links"]:
         lines.append(
-            "            <li><strong>"
-            f"{text(project['title'])}:</strong> {text(project['description'])}</li>"
+            f'          <a {link_attrs(link["url"])}><span>{text(link["label"])}</span>{icon(contact_arrow(link["label"]))}</a>'
         )
-
-    for publication in cv.get("publications", []):
-        doi_url = f"https://doi.org/{publication['doi']}"
-        lines.append(
-            "            <li><strong>Publication:</strong> "
-            f'<a href="{attr(doi_url)}" target="_blank" rel="noopener noreferrer">'
-            f"“{text(publication['title'])}”</a> "
-            f"({text(publication['publisher'])}, {text(publication['date'])}).</li>"
-        )
-
     lines.extend(
         [
-            "          </ul>",
-            "        </section>",
+            "        </div>",
+            "      </section>",
+            "    </div>",
+            "  </main>",
             "",
-            '        <section class="sidebar-card" id="ai-work">',
-            "          <h2>AI-assisted engineering</h2>",
-            '          <ul class="muted">',
-            *render_bullets(site["ai_engineering"]),
-            "          </ul>",
-            "        </section>",
-            "",
-            *render_contact(site),
-            "",
-            '        <section class="sidebar-card" id="privacy">',
-            "          <h2>Privacy &amp; Security</h2>",
-            f'          <p class="muted">\n            {text(site["privacy"])}\n          </p>',
-            "        </section>",
-            "      </div>",
-            "",
-            '      <div class="content-secondary">',
-            *render_experience(cv["experience"]),
-            "",
-            *render_education(cv["education"]),
-            "",
-            *render_certifications(cv.get("certifications", [])),
-            "      </div>",
-            "    </main>",
-            "",
-            "    <footer>",
-            (
-                f'      <p class="copyright">© {updated.year} {text(cv["name"])} · kerecsen.xyz'
-                " · Crafted with care</p>"
-            ),
-            (
-                '      <p class="updated-tag">Last updated '
-                f'<time datetime="{updated_iso}">{updated_label}</time></p>'
-            ),
-            "    </footer>",
-            "  </div>",
+            '  <footer class="site-foot">',
+            '    <div class="wrap foot-inner">',
+            f'      <span id="copyright">© {updated.year} {text(cv["name"])} · kerecsen.xyz</span>',
+            f'      <p>{text(site["privacy"])}</p>',
+            f'      <span>Updated <time datetime="{updated_iso}">{updated_label}</time></span>',
+            "    </div>",
+            "  </footer>",
             "  <script>",
-            '    document.querySelector(".copyright").textContent =',
+            '    document.getElementById("copyright").textContent =',
             '      "© " + new Date().getFullYear() + " " +',
-            f"      {json.dumps(cv['name'] + ' · kerecsen.xyz · Crafted with care')};",
+            f"      {json.dumps(cv['name'] + ' · kerecsen.xyz')};",
             "  </script>",
             "</body>",
             "</html>",
             "",
         ]
     )
-
     return "\n".join(lines)
 
 
