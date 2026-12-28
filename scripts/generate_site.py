@@ -4,6 +4,7 @@
 Run: python3 scripts/generate_site.py
 """
 
+import hashlib
 import json
 import re
 from datetime import datetime
@@ -14,8 +15,15 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 CV_PATH = ROOT / "data" / "cv.json"
 INDEX_PATH = ROOT / "index.html"
+STYLES_PATH = ROOT / "assets" / "styles.css"
+FAVICON_PATH = ROOT / "favicon.svg"
 SITE_URL = "https://kerecsen.xyz/"
 TIMEZONE = ZoneInfo("Europe/Budapest")
+
+
+def asset_version(path: Path) -> str:
+    """Short content hash so browsers and CDNs fetch fresh assets after a deploy."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 # Short editorial labels used by the Blueprint layout.
 FOCUS_LINE = "Production ML · RAG · Agents"
@@ -115,6 +123,8 @@ def build_page(cv: dict, updated: datetime) -> str:
     years_match = re.match(r"^(\d+\+)\s*(.*)$", experience_label)
     years = years_match.group(1) if years_match else "8+"
     years_rest = years_match.group(2) if years_match else experience_label
+    css_version = asset_version(STYLES_PATH)
+    favicon_version = asset_version(FAVICON_PATH)
 
     lines = [
         "<!DOCTYPE html>",
@@ -131,8 +141,8 @@ def build_page(cv: dict, updated: datetime) -> str:
         f'  <meta property="og:description" content="{attr(site["description"])}">',
         f'  <meta property="og:url" content="{SITE_URL}">',
         '  <meta property="og:type" content="website">',
-        '  <link rel="icon" href="/favicon.svg" type="image/svg+xml">',
-        '  <link rel="stylesheet" href="/assets/styles.css">',
+        f'  <link rel="icon" href="/favicon.svg?v={favicon_version}" type="image/svg+xml">',
+        f'  <link rel="stylesheet" href="/assets/styles.css?v={css_version}">',
         "</head>",
         "<body>",
         '  <a class="skip-link" href="#main">Skip to content</a>',
