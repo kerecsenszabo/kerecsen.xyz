@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Kerecsen Szabó is a Budapest-based AI engineer building production ML, RAG and Azure platform solutions across data, security and governance.">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f6fa">
   <title>Kerecsen Szabó – AI Engineer</title>
   <link rel="canonical" href="https://kerecsen.xyz/">
@@ -13,14 +14,34 @@
   <meta property="og:url" content="https://kerecsen.xyz/">
   <meta property="og:type" content="website">
   <link rel="icon" href="/favicon.svg?v=4055040406" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=ae3c9c0c75">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (e) {}
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#1c1d20" : "#f4f6fa");
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/styles.css?v=3095eabdd6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="utility">
     <div class="wrap utility-inner">
       <span>Production ML · RAG · Azure</span>
-      <a href="#contact">Open to conversations <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="utility-tools">
+        <a href="#contact">Open to conversations <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-toggle-label">Dark</span>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
     </div>
   </div>
   <header class="site-head" id="top">
@@ -277,14 +298,47 @@
   <footer class="site-foot">
     <div class="wrap foot-inner">
       <span id="copyright">© 2026 Kerecsen Szabó · kerecsen.xyz</span>
-      <p>This site is designed with privacy in mind. No cookies, analytics, tracking pixels, or browser storage. The only information shared is what you explicitly send via email or third-party links. All data is yours to control.</p>
+      <p>This site is designed with privacy in mind. No cookies, analytics or tracking pixels. The only data stored in your browser is your light or dark theme preference. The only information shared is what you explicitly send via email or third-party links.</p>
       <span>Updated <time datetime="2026-12-28">28 December 2026</time></span>
     </div>
   </footer>
   <script>
-    document.getElementById("copyright").textContent =
-      "© " + new Date().getFullYear() + " " +
-      "Kerecsen Szab\u00f3 \u00b7 kerecsen.xyz";
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var label = toggle.querySelector(".theme-toggle-label");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      document.getElementById("copyright").textContent =
+        "© " + new Date().getFullYear() + " " +
+        "Kerecsen Szab\u00f3 \u00b7 kerecsen.xyz";
+      function sync() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        label.textContent = dark ? "Light" : "Dark";
+        var title = dark ? "Switch to light mode" : "Switch to dark mode";
+        toggle.setAttribute("aria-label", title);
+        toggle.setAttribute("title", title);
+        if (meta) meta.setAttribute("content", dark ? "#1c1d20" : "#f4f6fa");
+      }
+      toggle.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      });
+      if (media) {
+        var onChange = function (event) {
+          try {
+            if (localStorage.getItem("theme")) return;
+          } catch (e) {}
+          root.setAttribute("data-theme", event.matches ? "dark" : "light");
+          sync();
+        };
+        if (media.addEventListener) media.addEventListener("change", onChange);
+        else if (media.addListener) media.addListener(onChange);
+      }
+      sync();
+    })();
   </script>
 </body>
 </html>

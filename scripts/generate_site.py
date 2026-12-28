@@ -56,6 +56,12 @@ ICONS = {
         '1.43-2.11 2.9V21h-4V9Z"/>'
     ),
     "strava": '<path d="M13.5 2.5 4.5 15h5.8L9 22l9.5-13h-6l1-6.5Z"/>',
+    "moon": '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>',
+    "sun": (
+        '<circle cx="12" cy="12" r="4"/>'
+        '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41'
+        'M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+    ),
 }
 
 
@@ -76,9 +82,9 @@ def link_attrs(url: str) -> str:
     return f'{href} target="_blank" rel="noopener noreferrer"'
 
 
-def icon(name: str) -> str:
+def icon(name: str, cls: str = "icon") -> str:
     return (
-        '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
     )
 
@@ -134,6 +140,7 @@ def build_page(cv: dict, updated: datetime) -> str:
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
         '  <meta name="referrer" content="no-referrer">',
         f'  <meta name="description" content="{attr(site["description"])}">',
+        '  <meta name="color-scheme" content="light dark">',
         '  <meta name="theme-color" content="#f4f6fa">',
         f"  <title>{text(page_title)}</title>",
         f'  <link rel="canonical" href="{SITE_URL}">',
@@ -142,6 +149,19 @@ def build_page(cv: dict, updated: datetime) -> str:
         f'  <meta property="og:url" content="{SITE_URL}">',
         '  <meta property="og:type" content="website">',
         f'  <link rel="icon" href="/favicon.svg?v={favicon_version}" type="image/svg+xml">',
+        "  <script>",
+        "    (function () {",
+        '      var root = document.documentElement;',
+        '      var theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";',
+        "      try {",
+        '        var saved = localStorage.getItem("theme");',
+        '        if (saved === "light" || saved === "dark") theme = saved;',
+        "      } catch (e) {}",
+        '      root.setAttribute("data-theme", theme);',
+        '      var meta = document.querySelector(\'meta[name="theme-color"]\');',
+        '      if (meta) meta.setAttribute("content", theme === "dark" ? "#1c1d20" : "#f4f6fa");',
+        "    })();",
+        "  </script>",
         f'  <link rel="stylesheet" href="/assets/styles.css?v={css_version}">',
         "</head>",
         "<body>",
@@ -149,7 +169,14 @@ def build_page(cv: dict, updated: datetime) -> str:
         '  <div class="utility">',
         '    <div class="wrap utility-inner">',
         "      <span>Production ML · RAG · Azure</span>",
-        f'      <a href="#contact">Open to conversations {icon("arrow")}</a>',
+        '      <div class="utility-tools">',
+        f'        <a href="#contact">Open to conversations {icon("arrow")}</a>',
+        '        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">',
+        '          <span class="theme-toggle-label">Dark</span>',
+        f'          {icon("moon", "icon icon-moon")}',
+        f'          {icon("sun", "icon icon-sun")}',
+        "        </button>",
+        "      </div>",
         "    </div>",
         "  </div>",
         '  <header class="site-head" id="top">',
@@ -376,9 +403,42 @@ def build_page(cv: dict, updated: datetime) -> str:
             "    </div>",
             "  </footer>",
             "  <script>",
-            '    document.getElementById("copyright").textContent =',
-            '      "© " + new Date().getFullYear() + " " +',
-            f"      {json.dumps(cv['name'] + ' · kerecsen.xyz')};",
+            "    (function () {",
+            "      var root = document.documentElement;",
+            '      var toggle = document.getElementById("theme-toggle");',
+            '      var label = toggle.querySelector(".theme-toggle-label");',
+            '      var meta = document.querySelector(\'meta[name="theme-color"]\');',
+            '      var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;',
+            '      document.getElementById("copyright").textContent =',
+            '        "© " + new Date().getFullYear() + " " +',
+            f"        {json.dumps(cv['name'] + ' · kerecsen.xyz')};",
+            "      function sync() {",
+            '        var dark = root.getAttribute("data-theme") === "dark";',
+            '        label.textContent = dark ? "Light" : "Dark";',
+            '        var title = dark ? "Switch to light mode" : "Switch to dark mode";',
+            '        toggle.setAttribute("aria-label", title);',
+            '        toggle.setAttribute("title", title);',
+            '        if (meta) meta.setAttribute("content", dark ? "#1c1d20" : "#f4f6fa");',
+            "      }",
+            '      toggle.addEventListener("click", function () {',
+            '        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";',
+            '        root.setAttribute("data-theme", next);',
+            '        try { localStorage.setItem("theme", next); } catch (e) {}',
+            "        sync();",
+            "      });",
+            "      if (media) {",
+            "        var onChange = function (event) {",
+            "          try {",
+            '            if (localStorage.getItem("theme")) return;',
+            "          } catch (e) {}",
+            '          root.setAttribute("data-theme", event.matches ? "dark" : "light");',
+            "          sync();",
+            "        };",
+            '        if (media.addEventListener) media.addEventListener("change", onChange);',
+            "        else if (media.addListener) media.addListener(onChange);",
+            "      }",
+            "      sync();",
+            "    })();",
             "  </script>",
             "</body>",
             "</html>",

@@ -94,7 +94,7 @@
         "url": "https://www.strava.com/athletes/120392908"
       }
     ],
-    "privacy": "This site is designed with privacy in mind. No cookies, analytics, tracking pixels, or browser storage. The only information shared is what you explicitly send via email or third-party links. All data is yours to control."
+    "privacy": "This site is designed with privacy in mind. No cookies, analytics or tracking pixels. The only data stored in your browser is your light or dark theme preference. The only information shared is what you explicitly send via email or third-party links."
   },
   "summary": [
     "I build production AI and machine-learning platforms on Azure, connecting models to trusted data with secure, observable engineering practices. My work spans RAG, agents, data pipelines, infrastructure as code and cloud operations.",
