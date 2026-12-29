@@ -5,8 +5,13 @@ on:
     branches: [main]
     paths:
       - "data/cv.json"
+      - "data/cv.schema.json"
+      - "data/site.json"
+      - "data/site.schema.json"
+      - "VERSION"
       - "scripts/generate_readme.py"
       - "scripts/generate_site.py"
+      - "scripts/validate_data.py"
       - "assets/styles.css"
   workflow_dispatch:
 
@@ -20,7 +25,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate site and README from CV
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependency
+        run: python3 -m pip install jsonschema
+
+      - name: Validate CV and website data
+        run: python3 scripts/validate_data.py
+
+      - name: Generate site and README from CV and site data
         run: |
           python3 scripts/generate_site.py
           python3 scripts/generate_readme.py
@@ -34,5 +49,5 @@ jobs:
             exit 0
           fi
           git add README.md index.html
-          git commit -m "Regenerate site and README from cv.json"
+          git commit -m "Regenerate site and README from CV and site data"
           git push

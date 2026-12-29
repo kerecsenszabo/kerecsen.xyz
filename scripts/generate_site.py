@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate index.html from data/cv.json using the Blueprint design.
+"""Generate index.html from data/cv.json and data/site.json using the Blueprint design.
 
 Run: python3 scripts/generate_site.py
 """
@@ -14,16 +14,40 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 CV_PATH = ROOT / "data" / "cv.json"
+SITE_DATA_PATH = ROOT / "data" / "site.json"
+VERSION_PATH = ROOT / "VERSION"
 INDEX_PATH = ROOT / "index.html"
 STYLES_PATH = ROOT / "assets" / "styles.css"
 FAVICON_PATH = ROOT / "favicon.svg"
 SITE_URL = "https://kerecsen.xyz/"
+SOURCE_URL = "https://github.com/kerecsenszabo/kerecsen.xyz"
 TIMEZONE = ZoneInfo("Europe/Budapest")
 
 
 def asset_version(path: Path) -> str:
     """Short content hash so browsers and CDNs fetch fresh assets after a deploy."""
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def read_version() -> str:
+    """Read the release version used in the footer and release tag checks."""
+    version = VERSION_PATH.read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError(f"VERSION must be a semantic version without a leading 'v': {version!r}")
+    return version
+
+
+def summary_paragraphs(cv: dict) -> list[str]:
+    """Split the portable summary string into paragraphs for rendering."""
+    return [part.strip() for part in re.split(r"\n\s*\n", cv["summary"]) if part.strip()]
+
+
+def experience_highlights(site: dict, job: dict) -> list[str]:
+    """Use website-only excerpts when present; otherwise fall back to the first bullets."""
+    for entry in site.get("experience_highlights", []):
+        if entry["company"] == job["company"] and entry["role"] == job["role"]:
+            return entry["highlights"]
+    return job["bullets"][:4]
 
 # Short editorial labels used by the Blueprint layout.
 FOCUS_LINE = "Production ML · RAG · Agents"
@@ -97,6 +121,40 @@ def render_bullets(items: list[str], indent: str = "              ") -> list[str
     return [f"{indent}<li>{text(item)}</li>" for item in items]
 
 
+def render_projects(projects: list[dict]) -> list[str]:
+    lines: list[str] = []
+    for i, project in enumerate(projects, start=1):
+        lines.extend(
+            [
+                '          <article class="project-card">',
+                '            <div class="project-top">',
+                f'              <span class="project-label">{text(project.get("status", "Project"))}</span>',
+                f'              <span class="project-num">{i:02d}</span>',
+                "            </div>",
+                f'            <h3>{text(project["name"])}</h3>',
+                f'            <p class="project-tagline">{text(project["tagline"])}</p>',
+                f'            <p class="project-desc">{text(project["description"])}</p>',
+            ]
+        )
+        if project.get("tags"):
+            lines.append('            <ul class="project-tags" aria-label="Technologies">')
+            for tag in project["tags"]:
+                lines.append(f"              <li>{text(tag)}</li>")
+            lines.append("            </ul>")
+        lines.append('            <div class="project-links">')
+        for link in project.get("links", []):
+            lines.append(
+                f'              <a {link_attrs(link["url"])}>{text(link["label"])}{icon("up-right")}</a>'
+            )
+        lines.extend(
+            [
+                "            </div>",
+                "          </article>",
+            ]
+        )
+    return lines
+
+
 def render_publications(publications: list[dict]) -> list[str]:
     lines: list[str] = []
     for publication in publications:
@@ -117,9 +175,8 @@ def render_publications(publications: list[dict]) -> list[str]:
     return lines
 
 
-def build_page(cv: dict, updated: datetime) -> str:
-    site = cv["website"]
-    summary = cv["summary"]
+def build_page(cv: dict, site: dict, version: str, updated: datetime) -> str:
+    summary = summary_paragraphs(cv)
     page_title = f"{cv['name']} – {cv['title']}"
     updated_iso = updated.date().isoformat()
     updated_label = f"{updated.day} {updated.strftime('%B %Y')}"
@@ -189,10 +246,11 @@ def build_page(cv: dict, updated: datetime) -> str:
         ),
         "      </a>",
         '      <nav aria-label="Primary">',
-        '        <a href="#work"><span>01</span>Work</a>',
-        '        <a href="#experience"><span>02</span>Experience</a>',
-        '        <a href="#skills"><span>03</span>Skills</a>',
-        '        <a href="#contact"><span>06</span>Contact</a>',
+        '        <a href="#projects"><span>01</span>Projects</a>',
+        '        <a href="#work"><span>02</span>Work</a>',
+        '        <a href="#experience"><span>03</span>Experience</a>',
+        '        <a href="#skills"><span>04</span>Skills</a>',
+        '        <a href="#contact"><span>07</span>Contact</a>',
         "      </nav>",
         "    </div>",
         "  </header>",
@@ -208,7 +266,7 @@ def build_page(cv: dict, updated: datetime) -> str:
         f'          <p class="lead">{text(summary[0])}</p>',
         '          <div class="hero-actions">',
         f'            <a class="btn btn-primary" href="mailto:{attr(cv["email"])}">Start a conversation {icon("arrow")}</a>',
-        '            <a class="btn btn-ghost" href="#work">See selected work</a>',
+        '            <a class="btn btn-ghost" href="#projects">Explore products &amp; work</a>',
         "          </div>",
         "        </div>",
         '        <aside class="spec" aria-label="At a glance">',
@@ -236,9 +294,20 @@ def build_page(cv: dict, updated: datetime) -> str:
         "    </div>",
         "",
         '    <div class="wrap">',
-        '      <section class="block" id="work" aria-labelledby="work-title">',
+        '      <section class="block" id="projects" aria-labelledby="projects-title">',
         '        <header class="block-head">',
         '          <span class="index">01</span>',
+        '          <h2 id="projects-title">Products &amp; projects</h2>',
+        '          <span class="head-rule" aria-hidden="true"></span>',
+        "        </header>",
+        '        <div class="project-grid">',
+        *render_projects(site.get("projects", [])),
+        "        </div>",
+        "      </section>",
+        "",
+        '      <section class="block" id="work" aria-labelledby="work-title">',
+        '        <header class="block-head">',
+        '          <span class="index">02</span>',
         '          <h2 id="work-title">Selected work</h2>',
         '          <span class="head-rule" aria-hidden="true"></span>',
         "        </header>",
@@ -264,7 +333,7 @@ def build_page(cv: dict, updated: datetime) -> str:
             "",
             '      <section class="block" id="experience" aria-labelledby="experience-title">',
             '        <header class="block-head">',
-            '          <span class="index">02</span>',
+            '          <span class="index">03</span>',
             '          <h2 id="experience-title">Experience</h2>',
             '          <span class="head-rule" aria-hidden="true"></span>',
             "        </header>",
@@ -273,7 +342,7 @@ def build_page(cv: dict, updated: datetime) -> str:
     )
 
     for job in cv["experience"]:
-        highlights = job.get("highlights") or job["bullets"][:4]
+        highlights = experience_highlights(site, job)
         lines.extend(
             [
                 '          <article class="job">',
@@ -296,7 +365,7 @@ def build_page(cv: dict, updated: datetime) -> str:
             "",
             '      <section class="block" id="skills" aria-labelledby="skills-title">',
             '        <header class="block-head">',
-            '          <span class="index">03</span>',
+            '          <span class="index">04</span>',
             '          <h2 id="skills-title">Capabilities</h2>',
             '          <span class="head-rule" aria-hidden="true"></span>',
             "        </header>",
@@ -326,7 +395,7 @@ def build_page(cv: dict, updated: datetime) -> str:
             '      <div class="two-col">',
             '        <section class="block block-sub" id="ai-work" aria-labelledby="ai-work-title">',
             '          <header class="block-head">',
-            '            <span class="index">04</span>',
+            '            <span class="index">05</span>',
             '            <h2 id="ai-work-title">AI-assisted engineering</h2>',
             '            <span class="head-rule" aria-hidden="true"></span>',
             "          </header>",
@@ -344,7 +413,7 @@ def build_page(cv: dict, updated: datetime) -> str:
             "",
             '        <section class="block block-sub" id="credentials" aria-labelledby="credentials-title">',
             '          <header class="block-head">',
-            '            <span class="index">05</span>',
+            '            <span class="index">06</span>',
             '            <h2 id="credentials-title">Education &amp; credentials</h2>',
             '            <span class="head-rule" aria-hidden="true"></span>',
             "          </header>",
@@ -377,7 +446,7 @@ def build_page(cv: dict, updated: datetime) -> str:
             "",
             '      <section class="contact" id="contact" aria-labelledby="contact-title">',
             '        <div class="contact-copy">',
-            '          <span class="contact-kicker">06 / Contact</span>',
+            '          <span class="contact-kicker">07 / Contact</span>',
             '          <h2 id="contact-title">Have a system to build?</h2>',
             f'          <p>{text(site["contact_intro"])}</p>',
             "        </div>",
@@ -399,7 +468,14 @@ def build_page(cv: dict, updated: datetime) -> str:
             '    <div class="wrap foot-inner">',
             f'      <span id="copyright">© {updated.year} {text(cv["name"])} · kerecsen.xyz</span>',
             f'      <p>{text(site["privacy"])}</p>',
-            f'      <span>Updated <time datetime="{updated_iso}">{updated_label}</time></span>',
+            '      <div class="foot-meta">',
+            f'        <span>Updated <time datetime="{updated_iso}">{updated_label}</time></span>',
+            '        <span class="foot-links">',
+            f'          <span class="foot-version">v{text(version)}</span>',
+            '          <span aria-hidden="true">·</span>',
+            f'          <a href="{SOURCE_URL}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>',
+            "        </span>",
+            "      </div>",
             "    </div>",
             "  </footer>",
             "  <script>",
@@ -450,8 +526,10 @@ def build_page(cv: dict, updated: datetime) -> str:
 
 def main() -> None:
     cv = json.loads(CV_PATH.read_text(encoding="utf-8"))
+    site = json.loads(SITE_DATA_PATH.read_text(encoding="utf-8"))
+    version = read_version()
     updated = datetime.now(TIMEZONE)
-    INDEX_PATH.write_text(build_page(cv, updated), encoding="utf-8")
+    INDEX_PATH.write_text(build_page(cv, site, version, updated), encoding="utf-8")
     print(f"Wrote {INDEX_PATH}")
 
 

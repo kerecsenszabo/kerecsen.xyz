@@ -16,11 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile generator, installer and scanner scripts
+      - name: Install validation dependency
+        run: python3 -m pip install jsonschema
+      - name: Validate CV and website data against JSON Schemas
+        run: python3 scripts/validate_data.py
+      - name: Compile generator, installer, validator and scanner scripts
         run: |
           python3 -m py_compile \
             scripts/generate_site.py \
             scripts/generate_readme.py \
+            scripts/validate_data.py \
             scripts/secret_scan.py \
             scripts/install_git_hooks.py
       - name: Validate local git hook scripts
@@ -42,8 +47,10 @@ jobs:
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
           readme = Path("README.md").read_text(encoding="utf-8")
+          version = Path("VERSION").read_text(encoding="utf-8").strip()
           assert "<title>" in html and 'rel="canonical"' in html
-          assert "data/cv.json" in readme
-          assert Path("VERSION").read_text(encoding="utf-8").strip()
+          assert "data/cv.json" in readme and "data/site.json" in readme
+          assert f"v{version}" in html
+          assert 'https://github.com/kerecsenszabo/kerecsen.xyz' in html
           print("Generated site structure OK")
           PY

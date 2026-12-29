@@ -27,7 +27,7 @@
       if (meta) meta.setAttribute("content", theme === "dark" ? "#1c1d20" : "#f4f6fa");
     })();
   </script>
-  <link rel="stylesheet" href="/assets/styles.css?v=3095eabdd6">
+  <link rel="stylesheet" href="/assets/styles.css?v=8a0a4a95de">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,10 +51,11 @@
         <span class="brand-copy"><strong>Kerecsen Szabó</strong><span>AI Engineer · Budapest</span></span>
       </a>
       <nav aria-label="Primary">
-        <a href="#work"><span>01</span>Work</a>
-        <a href="#experience"><span>02</span>Experience</a>
-        <a href="#skills"><span>03</span>Skills</a>
-        <a href="#contact"><span>06</span>Contact</a>
+        <a href="#projects"><span>01</span>Projects</a>
+        <a href="#work"><span>02</span>Work</a>
+        <a href="#experience"><span>03</span>Experience</a>
+        <a href="#skills"><span>04</span>Skills</a>
+        <a href="#contact"><span>07</span>Contact</a>
       </nav>
     </div>
   </header>
@@ -70,7 +71,7 @@
           <p class="lead">I build production AI and machine-learning platforms on Azure, connecting models to trusted data with secure, observable engineering practices. My work spans RAG, agents, data pipelines, infrastructure as code and cloud operations.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="mailto:kerecsen.szabo@gmail.com">Start a conversation <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="#work">See selected work</a>
+            <a class="btn btn-ghost" href="#projects">Explore products &amp; work</a>
           </div>
         </div>
         <aside class="spec" aria-label="At a glance">
@@ -92,17 +93,65 @@
     </div>
 
     <div class="wrap">
-      <section class="block" id="work" aria-labelledby="work-title">
+      <section class="block" id="projects" aria-labelledby="projects-title">
         <header class="block-head">
           <span class="index">01</span>
+          <h2 id="projects-title">Products &amp; projects</h2>
+          <span class="head-rule" aria-hidden="true"></span>
+        </header>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-label">Open source · PyPI</span>
+              <span class="project-num">01</span>
+            </div>
+            <h3>Lifemem</h3>
+            <p class="project-tagline">Your life, remembered by any AI</p>
+            <p class="project-desc">An open-source MCP server that gives any AI assistant a persistent, evidence-cited memory of your life. Local-first and LLM-free, it keeps a typed profile, timeline, notes and versioned documents in one SQLite store.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>MCP</li>
+              <li>Python</li>
+              <li>SQLite</li>
+              <li>Local-first</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/kerecsenszabo/lifemem" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <a href="https://pypi.org/project/lifemem/" target="_blank" rel="noopener noreferrer">PyPI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-label">Open source · PyPI</span>
+              <span class="project-num">02</span>
+            </div>
+            <h3>AI Job Assistant</h3>
+            <p class="project-tagline">Evidence-first CV generation and job tailoring</p>
+            <p class="project-desc">A local CLI that generates and tailors two-page CVs from a PDF or JSON source, audits LLM rewrites, benchmarks Ollama models and optionally chats with your CV and job descriptions through Lifemem.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Python</li>
+              <li>Ollama</li>
+              <li>LangChain</li>
+              <li>CLI</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/kerecsenszabo/ai-job-assistant" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <a href="https://pypi.org/project/ai-job-assistant/" target="_blank" rel="noopener noreferrer">PyPI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="block" id="work" aria-labelledby="work-title">
+        <header class="block-head">
+          <span class="index">02</span>
           <h2 id="work-title">Selected work</h2>
           <span class="head-rule" aria-hidden="true"></span>
         </header>
         <div class="work-grid">
           <article class="work-card">
             <span class="work-num">01</span>
-            <h3>Independent AI projects</h3>
-            <p>Built a LangGraph-based data agent with governed, read-only SQL tools and an end-to-end RAG pipeline with fail-closed citation verification, plus an evidence-first job-analysis system with model benchmarking.</p>
+            <h3>Governed data agent &amp; RAG pipeline</h3>
+            <p>Built a LangGraph-based data agent with governed, read-only SQL tools and an end-to-end RAG pipeline with fail-closed citation verification and request tracing.</p>
           </article>
           <article class="work-card">
             <span class="work-num">02</span>
@@ -139,7 +188,7 @@
 
       <section class="block" id="experience" aria-labelledby="experience-title">
         <header class="block-head">
-          <span class="index">02</span>
+          <span class="index">03</span>
           <h2 id="experience-title">Experience</h2>
           <span class="head-rule" aria-hidden="true"></span>
         </header>
@@ -202,7 +251,7 @@
 
       <section class="block" id="skills" aria-labelledby="skills-title">
         <header class="block-head">
-          <span class="index">03</span>
+          <span class="index">04</span>
           <h2 id="skills-title">Capabilities</h2>
           <span class="head-rule" aria-hidden="true"></span>
         </header>
@@ -243,7 +292,7 @@
       <div class="two-col">
         <section class="block block-sub" id="ai-work" aria-labelledby="ai-work-title">
           <header class="block-head">
-            <span class="index">04</span>
+            <span class="index">05</span>
             <h2 id="ai-work-title">AI-assisted engineering</h2>
             <span class="head-rule" aria-hidden="true"></span>
           </header>
@@ -258,7 +307,7 @@
 
         <section class="block block-sub" id="credentials" aria-labelledby="credentials-title">
           <header class="block-head">
-            <span class="index">05</span>
+            <span class="index">06</span>
             <h2 id="credentials-title">Education &amp; credentials</h2>
             <span class="head-rule" aria-hidden="true"></span>
           </header>
@@ -281,7 +330,7 @@
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="contact-copy">
-          <span class="contact-kicker">06 / Contact</span>
+          <span class="contact-kicker">07 / Contact</span>
           <h2 id="contact-title">Have a system to build?</h2>
           <p>For collaboration, speaking, or a conversation about machine learning, data platforms, AI products and software architecture, reach me by email or LinkedIn.</p>
         </div>
@@ -299,7 +348,14 @@
     <div class="wrap foot-inner">
       <span id="copyright">© 2026 Kerecsen Szabó · kerecsen.xyz</span>
       <p>This site is designed with privacy in mind. No cookies, analytics or tracking pixels. The only data stored in your browser is your light or dark theme preference. The only information shared is what you explicitly send via email or third-party links.</p>
-      <span>Updated <time datetime="2026-12-29">29 December 2026</time></span>
+      <div class="foot-meta">
+        <span>Updated <time datetime="2026-12-29">29 December 2026</time></span>
+        <span class="foot-links">
+          <span class="foot-version">v2.0.2</span>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/kerecsenszabo/kerecsen.xyz" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </span>
+      </div>
     </div>
   </footer>
   <script>

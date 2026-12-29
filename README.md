@@ -18,6 +18,22 @@ Across 8+ years in software engineering, data, and machine learning, I have deli
 
 I provision cloud infrastructure, manage cost and capacity, and create reusable architectures, onboarding materials and technical guidance that help other teams build and operate AI solutions.
 
+## Products & projects
+
+### Lifemem — Your life, remembered by any AI
+
+An open-source MCP server that gives any AI assistant a persistent, evidence-cited memory of your life. Local-first and LLM-free, it keeps a typed profile, timeline, notes and versioned documents in one SQLite store.
+
+- **Links:** [GitHub](https://github.com/kerecsenszabo/lifemem) · [PyPI](https://pypi.org/project/lifemem/)
+- **Tags:** MCP, Python, SQLite, Local-first
+
+### AI Job Assistant — Evidence-first CV generation and job tailoring
+
+A local CLI that generates and tailors two-page CVs from a PDF or JSON source, audits LLM rewrites, benchmarks Ollama models and optionally chats with your CV and job descriptions through Lifemem.
+
+- **Links:** [GitHub](https://github.com/kerecsenszabo/ai-job-assistant) · [PyPI](https://pypi.org/project/ai-job-assistant/)
+- **Tags:** Python, Ollama, LangChain, CLI
+
 ## Experience
 
 ### AI Engineer — Independent AI Projects (2026 - Present)
@@ -123,7 +139,7 @@ I provision cloud infrastructure, manage cost and capacity, and create reusable 
 
 ---
 
-*This README and [kerecsen.xyz](https://kerecsen.xyz/) are generated from [`data/cv.json`](data/cv.json), the single source of truth for the CV content.*
+*This README and [kerecsen.xyz](https://kerecsen.xyz/) are generated from [`data/cv.json`](data/cv.json) for career facts and [`data/site.json`](data/site.json) for website content. `data/cv.json` is the canonical portable CV.*
 
 ## Governance and transparency
 

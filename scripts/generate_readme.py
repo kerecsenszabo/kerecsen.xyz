@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
-"""Generate README.md from data/cv.json.
+"""Generate README.md from data/cv.json and data/site.json.
 
 Run: python3 scripts/generate_readme.py
 """
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CV_PATH = ROOT / "data" / "cv.json"
+SITE_DATA_PATH = ROOT / "data" / "site.json"
 README_PATH = ROOT / "README.md"
+
+
+def summary_paragraphs(cv: dict) -> list[str]:
+    """Split the portable summary string into paragraphs for rendering."""
+    return [part.strip() for part in re.split(r"\n\s*\n", cv["summary"]) if part.strip()]
 
 
 def main() -> None:
     cv = json.loads(CV_PATH.read_text(encoding="utf-8"))
+    site = json.loads(SITE_DATA_PATH.read_text(encoding="utf-8"))
 
     lines: list[str] = []
     add = lines.append
@@ -44,9 +52,27 @@ def main() -> None:
 
     add("## Summary")
     add("")
-    for paragraph in cv["summary"]:
+    for paragraph in summary_paragraphs(cv):
         add(paragraph)
         add("")
+
+    projects = site.get("projects", [])
+    if projects:
+        add("## Products & projects")
+        add("")
+        for project in projects:
+            add(f"### {project['name']} — {project['tagline']}")
+            add("")
+            add(project["description"])
+            add("")
+            links = " · ".join(
+                f"[{link['label']}]({link['url']})" for link in project.get("links", [])
+            )
+            if links:
+                add(f"- **Links:** {links}")
+            if project.get("tags"):
+                add(f"- **Tags:** {', '.join(project['tags'])}")
+            add("")
 
     add("## Experience")
     add("")
@@ -93,8 +119,9 @@ def main() -> None:
     add("")
     add(
         "*This README and [kerecsen.xyz](https://kerecsen.xyz/) are generated"
-        " from [`data/cv.json`](data/cv.json), the single source of truth for"
-        " the CV content.*"
+        " from [`data/cv.json`](data/cv.json) for career facts and"
+        " [`data/site.json`](data/site.json) for website content."
+        " `data/cv.json` is the canonical portable CV.*"
     )
     add("")
     add("## Governance and transparency")

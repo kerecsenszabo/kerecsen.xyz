@@ -1,5 +1,6 @@
 #!/bin/sh
-# Best-effort sync of the committed CV to the local Lifemem knowledge base.
+# Best-effort sync of the committed public CV to the local Lifemem knowledge base.
+# The master CV is already published on kerecsen.xyz, so it is stored as `normal`.
 # Never fails a git operation; skips silently when Lifemem is absent or uninitialised.
 set -u
 
@@ -20,9 +21,9 @@ if [ ! -f "$home/lifemem.db" ]; then
   exit 0
 fi
 
-if git show HEAD:data/cv.json | "$bin" career sync --cv - --json >/dev/null 2>&1; then
+if git show HEAD:data/cv.json | "$bin" career sync --cv - --cv-sensitivity normal --json >/dev/null 2>&1; then
   exit 0
 fi
 
-echo "kerecsen.xyz: warning: Lifemem CV sync failed; run 'lifemem career sync --cv data/cv.json'." >&2
+echo "kerecsen.xyz: warning: Lifemem CV sync failed; run 'lifemem career sync --cv data/cv.json --cv-sensitivity normal'." >&2
 exit 0
