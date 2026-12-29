@@ -20,6 +20,16 @@ def main() -> None:
 
     add(f"# [kerecsen.xyz](https://kerecsen.xyz)")
     add("")
+    add(
+        "[![CI](https://github.com/kerecsenszabo/kerecsen.xyz/actions/workflows/ci.yml/"
+        "badge.svg?branch=main)](https://github.com/kerecsenszabo/kerecsen.xyz/actions/"
+        "workflows/ci.yml)"
+    )
+    add(
+        "[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)]"
+        "(LICENSE)"
+    )
+    add("")
     add(f"Personal site and CV of **{cv['name']}** — {cv['title']}.")
     add("")
     add(f"- 📧 {cv['email']}")
@@ -86,6 +96,21 @@ def main() -> None:
         " from [`data/cv.json`](data/cv.json), the single source of truth for"
         " the CV content.*"
     )
+    add("")
+    add("## Governance and transparency")
+    add("")
+    add(
+        "- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · "
+        "[Security](SECURITY.md)"
+    )
+    add(
+        "- [Transparency](TRANSPARENCY.md): how the site is generated, who built what "
+        "and what was verified"
+    )
+    add("")
+    add("## License")
+    add("")
+    add("Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).")
     add("")
 
     README_PATH.write_text("\n".join(lines), encoding="utf-8")

@@ -1,5 +1,8 @@
 # [kerecsen.xyz](https://kerecsen.xyz)
 
+[![CI](https://github.com/kerecsenszabo/kerecsen.xyz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kerecsenszabo/kerecsen.xyz/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Personal site and CV of **Kerecsen Szabó** — AI Engineer.
 
 - 📧 kerecsen.szabo@gmail.com
@@ -121,3 +124,12 @@ I provision cloud infrastructure, manage cost and capacity, and create reusable 
 ---
 
 *This README and [kerecsen.xyz](https://kerecsen.xyz/) are generated from [`data/cv.json`](data/cv.json), the single source of truth for the CV content.*
+
+## Governance and transparency
+
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+- [Transparency](TRANSPARENCY.md): how the site is generated, who built what and what was verified
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile generator and scanner scripts
+        run: |
+          python3 -m py_compile \
+            scripts/generate_site.py \
+            scripts/generate_readme.py \
+            scripts/secret_scan.py
+      - name: Generate site and README from CV
+        run: |
+          python3 scripts/generate_site.py
+          python3 scripts/generate_readme.py
+      - name: Secret scan (no credentials or home paths in tracked files)
+        run: python3 scripts/secret_scan.py
+      - name: Validate generated site structure
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert "<title>" in html and 'rel="canonical"' in html
+          assert "data/cv.json" in readme
+          assert Path("VERSION").read_text(encoding="utf-8").strip()
+          print("Generated site structure OK")
+          PY
