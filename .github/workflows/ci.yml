@@ -16,12 +16,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile generator and scanner scripts
+      - name: Compile generator, installer and scanner scripts
         run: |
           python3 -m py_compile \
             scripts/generate_site.py \
             scripts/generate_readme.py \
-            scripts/secret_scan.py
+            scripts/secret_scan.py \
+            scripts/install_git_hooks.py
+      - name: Validate local git hook scripts
+        run: |
+          sh -n .githooks/lifemem-sync
+          sh -n .githooks/post-commit
+          sh -n .githooks/post-merge
+          sh -n .githooks/post-rewrite
+          sh -n .githooks/post-checkout
       - name: Generate site and README from CV
         run: |
           python3 scripts/generate_site.py

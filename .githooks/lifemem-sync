@@ -1,0 +1,28 @@
+#!/bin/sh
+# Best-effort sync of the committed CV to the local Lifemem knowledge base.
+# Never fails a git operation; skips silently when Lifemem is absent or uninitialised.
+set -u
+
+if ! git cat-file -e HEAD:data/cv.json 2>/dev/null; then
+  exit 0
+fi
+
+bin="${LIFEMEM_BIN:-}"
+if [ -z "$bin" ]; then
+  bin="$(command -v lifemem 2>/dev/null || true)"
+fi
+if [ -z "$bin" ] || [ ! -x "$bin" ]; then
+  exit 0
+fi
+
+home="${LIFEMEM_HOME:-$HOME/.lifemem}"
+if [ ! -f "$home/lifemem.db" ]; then
+  exit 0
+fi
+
+if git show HEAD:data/cv.json | "$bin" career sync --cv - --json >/dev/null 2>&1; then
+  exit 0
+fi
+
+echo "kerecsen.xyz: warning: Lifemem CV sync failed; run 'lifemem career sync --cv data/cv.json'." >&2
+exit 0

@@ -1,0 +1,8 @@
+#!/bin/sh
+# On branch checkout, sync the checked-out committed CV. $3 = 1 for branch checkout.
+if [ "${3:-0}" != "1" ]; then
+  exit 0
+fi
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+"$root/.githooks/lifemem-sync"
+exit 0

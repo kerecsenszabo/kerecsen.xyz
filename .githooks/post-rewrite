@@ -1,0 +1,6 @@
+#!/bin/sh
+# After rebase/amend, sync the current committed CV. stdin (old/new pairs) is ignored.
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cat >/dev/null 2>&1 || true
+"$root/.githooks/lifemem-sync"
+exit 0

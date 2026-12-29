@@ -36,6 +36,26 @@ Preview the site locally with any static file server, for example:
 python3 -m http.server 8000
 ```
 
+## Local Lifemem sync hook
+
+If you use [Lifemem](https://github.com/kerecsenszabo/lifemem) locally, install the
+repository hooks once per clone:
+
+```bash
+python3 scripts/install_git_hooks.py
+```
+
+The hooks read the **committed** `data/cv.json` and run
+`lifemem career sync --cv - --json` after a commit, merge/pull, rebase/amend or branch
+checkout that changes it. They never alter the working tree, never push and never fail a
+git operation. The hook is best-effort: it skips silently when `lifemem` is not on
+`PATH`, when `LIFEMEM_BIN` is unset/invalid, or when the Lifemem store does not exist.
+Set `LIFEMEM_BIN` to point at a non-PATH executable. Remove the hook configuration with
+`python3 scripts/install_git_hooks.py --remove`.
+
+Website/README generation remains the job of the existing GitHub Action on pushes that
+touch `data/cv.json`; the local hook only updates the local Lifemem knowledge base.
+
 ## Commit and PR conventions
 
 - Keep PRs focused; one concern per PR.

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Sync Lifemem when a commit changes the CV.
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+if git diff-tree --root --no-commit-id --name-only -r HEAD -- data/cv.json 2>/dev/null | grep -q .; then
+  "$root/.githooks/lifemem-sync"
+fi
+exit 0
